@@ -1,19 +1,16 @@
 package br.com.fiapride.model;
 
 /**
- * Classe mae que representa um veiculo generico no FiapRide.
- * Carro e Moto herdam desta classe.
+ * Classe abstrata que representa um veiculo generico no FiapRide.
+ * Nao pode ser instanciada diretamente (new Veiculo() eh impossivel).
+ * Filhas DEVEM implementar calcularAutonomia().
  */
-public class Veiculo {
+public abstract class Veiculo {
 
     private String modelo;
     private String placa;
     private double combustivel;
     private double capacidadeTanque;
-
-    public Veiculo() {
-        this("Modelo generico", "AAA-0000", 50.0);
-    }
 
     public Veiculo(String modelo, String placa, double capacidadeTanque) {
         this.modelo = modelo;
@@ -82,13 +79,10 @@ public class Veiculo {
     }
 
     /**
-     * Calcula a autonomia do veiculo (km que consegue percorrer com o combustivel atual).
-     * Cada subclasse pode sobrescrever com seu proprio consumo medio.
+     * Metodo abstrato - cada filha DEVE implementar com seu proprio consumo.
+     * @return autonomia em km com o combustivel atual
      */
-    public double calcularAutonomia() {
-        // Consumo medio generico: 10 km/L
-        return this.combustivel * 10.0;
-    }
+    public abstract double calcularAutonomia();
 
     public void exibirDados() {
         System.out.println("Modelo: " + modelo + " | Placa: " + placa
