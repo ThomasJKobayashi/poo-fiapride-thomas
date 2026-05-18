@@ -1,9 +1,8 @@
 package br.com.fiapride.model;
 
 /**
- * Representa um veiculo cadastrado no sistema FiapRide.
- * Modelo eh imutavel (nao possui setter).
- * Placa so pode ser alterada via metodo de negocio atualizarPlaca().
+ * Classe mae que representa um veiculo generico no FiapRide.
+ * Carro e Moto herdam desta classe.
  */
 public class Veiculo {
 
@@ -12,16 +11,10 @@ public class Veiculo {
     private double combustivel;
     private double capacidadeTanque;
 
-    /**
-     * Construtor padrao.
-     */
     public Veiculo() {
         this("Modelo generico", "AAA-0000", 50.0);
     }
 
-    /**
-     * Construtor customizado.
-     */
     public Veiculo(String modelo, String placa, double capacidadeTanque) {
         this.modelo = modelo;
         this.placa = placa;
@@ -34,8 +27,6 @@ public class Veiculo {
     public String getModelo() {
         return modelo;
     }
-
-    // NAO existe setModelo() - modelo eh imutavel apos criacao
 
     public String getPlaca() {
         return placa;
@@ -51,19 +42,12 @@ public class Veiculo {
 
     // ===== SETTER PRIVADO =====
 
-    /**
-     * Setter privado - so pode ser acessado internamente via atualizarPlaca().
-     */
     private void setPlaca(String placa) {
         this.placa = placa;
     }
 
     // ===== METODOS DE NEGOCIO =====
 
-    /**
-     * Metodo publico que encapsula a logica de troca de placa.
-     * Simula um processo real (ex: validacao no Detran).
-     */
     public void atualizarPlaca(String novaPlaca) {
         if (novaPlaca == null || novaPlaca.length() != 8) {
             System.out.println("Erro: placa invalida. Formato esperado: AAA-0000");
@@ -86,13 +70,10 @@ public class Veiculo {
         } else {
             this.combustivel += litros;
         }
-        System.out.println("Combustivel atual: " + this.combustivel + "L / " + this.capacidadeTanque + "L");
     }
 
     public void consumir(double litros) {
-        if (litros <= 0) {
-            return;
-        }
+        if (litros <= 0) return;
         if (litros > this.combustivel) {
             System.out.println("Aviso: combustivel insuficiente. Disponivel: " + this.combustivel + "L");
             return;
@@ -100,8 +81,18 @@ public class Veiculo {
         this.combustivel -= litros;
     }
 
+    /**
+     * Calcula a autonomia do veiculo (km que consegue percorrer com o combustivel atual).
+     * Cada subclasse pode sobrescrever com seu proprio consumo medio.
+     */
+    public double calcularAutonomia() {
+        // Consumo medio generico: 10 km/L
+        return this.combustivel * 10.0;
+    }
+
     public void exibirDados() {
         System.out.println("Modelo: " + modelo + " | Placa: " + placa
-                + " | Combustivel: " + combustivel + "L / " + capacidadeTanque + "L");
+                + " | Combustivel: " + combustivel + "L / " + capacidadeTanque + "L"
+                + " | Autonomia: " + calcularAutonomia() + "km");
     }
 }

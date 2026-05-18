@@ -1,30 +1,31 @@
 package br.com.fiapride.main;
 
-import br.com.fiapride.model.Passageiro;
-import br.com.fiapride.model.Veiculo;
-import br.com.fiapride.model.Viagem;
+import br.com.fiapride.model.Carro;
+import br.com.fiapride.model.Moto;
 
 public class Principal {
 
     public static void main(String[] args) {
 
-        System.out.println("=== FiapRide - Teste de Associacao ===\n");
+        System.out.println("=== FiapRide - Teste de Heranca ===\n");
 
-        // Criando passageiro com saldo
-        Passageiro ana = new Passageiro("Ana Silva", "123.456.789-00", 200.0);
-
-        // Criando veiculo abastecido
-        Veiculo civic = new Veiculo("Civic", "BRA-2E19", 50.0);
+        // Carro herda de Veiculo (usa extends e super())
+        Carro civic = new Carro("Civic", "BRA-2E19", 50.0, 4);
         civic.abastecer(40.0);
-
-        // Criando viagem (associacao: Viagem TEM-UM Passageiro e TEM-UM Veiculo)
-        Viagem viagem = new Viagem(ana, civic, "Av. Paulista", "Pinheiros", 8.5);
-
-        viagem.exibirResumo();
-        viagem.finalizar();
-
-        System.out.println("\n--- Dados apos viagem ---");
-        ana.exibirDados();
         civic.exibirDados();
+
+        // Moto herda de Veiculo
+        Moto cg160 = new Moto("CG 160", "MOT-1A23", 17.0, 160);
+        cg160.abastecer(15.0);
+        cg160.exibirDados();
+
+        System.out.println("\n--- Carro e Moto herdam metodos de Veiculo ---");
+        civic.consumir(5.0);
+        cg160.consumir(2.0);
+
+        civic.exibirDados();
+        cg160.exibirDados();
+
+        // this.placa = "ABC"; // ERRO: placa eh private na mae, filha nao acessa direto
     }
 }
