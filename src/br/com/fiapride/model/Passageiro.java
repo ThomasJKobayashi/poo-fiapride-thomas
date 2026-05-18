@@ -2,7 +2,7 @@ package br.com.fiapride.model;
 
 /**
  * Representa um passageiro cadastrado no aplicativo FiapRide.
- * Atributos encapsulados com validacao nos setters.
+ * Possui construtores para inicializacao segura de objetos.
  */
 public class Passageiro {
 
@@ -10,6 +10,37 @@ public class Passageiro {
     private String cpf;
     private double saldo;
     private int nota;
+
+    // ===== CONSTRUTORES =====
+
+    /**
+     * Construtor padrao - inicializa com valores default.
+     */
+    public Passageiro() {
+        this("Sem nome", "000.000.000-00");
+    }
+
+    /**
+     * Construtor customizado com nome e CPF.
+     * @param nome nome do passageiro
+     * @param cpf CPF no formato XXX.XXX.XXX-XX
+     */
+    public Passageiro(String nome, String cpf) {
+        this.nome = nome;
+        this.cpf = cpf;
+        this.saldo = 0.0;
+        this.nota = 5;
+    }
+
+    /**
+     * Construtor completo.
+     */
+    public Passageiro(String nome, String cpf, double saldoInicial) {
+        this(nome, cpf);
+        if (saldoInicial > 0) {
+            this.saldo = saldoInicial;
+        }
+    }
 
     // ===== GETTERS =====
 
@@ -54,8 +85,6 @@ public class Passageiro {
         }
         this.nota = nota;
     }
-
-    // Saldo nao tem setter publico - so pode ser alterado via metodos de negocio
 
     // ===== METODOS DE NEGOCIO =====
 
