@@ -2,36 +2,29 @@ package br.com.fiapride.main;
 
 import br.com.fiapride.model.Passageiro;
 import br.com.fiapride.model.Veiculo;
+import br.com.fiapride.model.Viagem;
 
 public class Principal {
 
     public static void main(String[] args) {
 
-        System.out.println("=== FiapRide - Teste de Construtores ===\n");
+        System.out.println("=== FiapRide - Teste de Associacao ===\n");
 
-        // Construtor padrao (usa this() internamente)
-        Passageiro p1 = new Passageiro();
-        p1.exibirDados();
+        // Criando passageiro com saldo
+        Passageiro ana = new Passageiro("Ana Silva", "123.456.789-00", 200.0);
 
-        // Construtor com nome e CPF
-        Passageiro p2 = new Passageiro("Ana Silva", "123.456.789-00");
-        p2.exibirDados();
+        // Criando veiculo abastecido
+        Veiculo civic = new Veiculo("Civic", "BRA-2E19", 50.0);
+        civic.abastecer(40.0);
 
-        // Construtor completo
-        Passageiro p3 = new Passageiro("Carlos Souza", "987.654.321-00", 200.0);
-        p3.exibirDados();
+        // Criando viagem (associacao: Viagem TEM-UM Passageiro e TEM-UM Veiculo)
+        Viagem viagem = new Viagem(ana, civic, "Av. Paulista", "Pinheiros", 8.5);
 
-        System.out.println("\n--- Veiculos ---");
+        viagem.exibirResumo();
+        viagem.finalizar();
 
-        Veiculo v1 = new Veiculo("Civic", "BRA-2E19", 50.0);
-        v1.abastecer(40.0);
-        v1.exibirDados();
-
-        // Testando atualizarPlaca (usa setPlaca private internamente)
-        System.out.println("\n--- Troca de placa ---");
-        v1.atualizarPlaca("XYZ-9A88");
-        v1.exibirDados();
-
-        // v1.setPlaca("HACK"); // ERRO: setPlaca eh private
+        System.out.println("\n--- Dados apos viagem ---");
+        ana.exibirDados();
+        civic.exibirDados();
     }
 }
