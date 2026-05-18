@@ -2,7 +2,7 @@ package br.com.fiapride.model;
 
 /**
  * Moto - classe filha de Veiculo.
- * Possui atributo especifico: cilindrada.
+ * Sobrescreve calcularAutonomia() com consumo medio de moto (35 km/L).
  */
 public class Moto extends Veiculo {
 
@@ -15,6 +15,14 @@ public class Moto extends Veiculo {
 
     public int getCilindrada() {
         return cilindrada;
+    }
+
+    /**
+     * Sobrescrita: moto faz 35 km/L em media.
+     */
+    @Override
+    public double calcularAutonomia() {
+        return getCombustivel() * 35.0;
     }
 
     @Override

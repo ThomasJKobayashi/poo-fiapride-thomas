@@ -2,7 +2,7 @@ package br.com.fiapride.model;
 
 /**
  * Carro - classe filha de Veiculo.
- * Possui atributo especifico: numero de portas.
+ * Sobrescreve calcularAutonomia() com consumo medio de carro (12 km/L).
  */
 public class Carro extends Veiculo {
 
@@ -15,6 +15,14 @@ public class Carro extends Veiculo {
 
     public int getNumeroPortas() {
         return numeroPortas;
+    }
+
+    /**
+     * Sobrescrita: carro faz 12 km/L em media.
+     */
+    @Override
+    public double calcularAutonomia() {
+        return getCombustivel() * 12.0;
     }
 
     @Override
