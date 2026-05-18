@@ -7,26 +7,27 @@ public class Principal {
     public static void main(String[] args) {
 
         Passageiro p1 = new Passageiro();
-        p1.nome = "Ana Silva";
-        p1.cpf = "123.456.789-00";
-        p1.saldo = 50.0;
-        p1.nota = 5;
 
-        System.out.println("=== FiapRide - Teste de Metodos ===");
+        System.out.println("=== FiapRide - Teste de Encapsulamento ===");
+
+        // Usando setters com validacao
+        p1.setNome("Ana Silva");
+        p1.setCpf("123.456.789-00");
+        p1.setNota(5);
+        p1.adicionarSaldo(150.0);
+
         p1.exibirDados();
 
-        // Testando adicionarSaldo
-        System.out.println("\n--- Adicionando saldo ---");
-        p1.adicionarSaldo(100.0);
-        p1.adicionarSaldo(-20.0); // deve dar erro
+        // Testando validacoes
+        System.out.println("\n--- Testes de validacao ---");
+        p1.setNome("");           // erro: nome vazio
+        p1.setCpf("123");         // erro: CPF invalido
+        p1.setNota(10);           // erro: nota fora do range
+        p1.adicionarSaldo(-50);   // erro: valor negativo
 
-        // Testando pagar
-        System.out.println("\n--- Pagando viagem ---");
-        p1.pagar(30.0);
-        p1.pagar(0);       // valor invalido
-        p1.pagar(500.0);   // saldo insuficiente
+        // p1.saldo = -100; // ERRO DE COMPILACAO: saldo eh private
 
-        System.out.println("\n--- Dados atualizados ---");
+        System.out.println("\n--- Dados continuam validos ---");
         p1.exibirDados();
     }
 }
