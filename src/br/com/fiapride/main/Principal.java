@@ -6,21 +6,27 @@ public class Principal {
 
     public static void main(String[] args) {
 
-        // Criando objetos Passageiro
         Passageiro p1 = new Passageiro();
         p1.nome = "Ana Silva";
         p1.cpf = "123.456.789-00";
         p1.saldo = 50.0;
         p1.nota = 5;
 
-        Passageiro p2 = new Passageiro();
-        p2.nome = "Carlos Souza";
-        p2.cpf = "987.654.321-00";
-        p2.saldo = 120.0;
-        p2.nota = 4;
+        System.out.println("=== FiapRide - Teste de Metodos ===");
+        p1.exibirDados();
 
-        System.out.println("=== FiapRide - Passageiros ===");
-        System.out.println("Passageiro 1: " + p1.nome + " | CPF: " + p1.cpf + " | Saldo: R$" + p1.saldo + " | Nota: " + p1.nota);
-        System.out.println("Passageiro 2: " + p2.nome + " | CPF: " + p2.cpf + " | Saldo: R$" + p2.saldo + " | Nota: " + p2.nota);
+        // Testando adicionarSaldo
+        System.out.println("\n--- Adicionando saldo ---");
+        p1.adicionarSaldo(100.0);
+        p1.adicionarSaldo(-20.0); // deve dar erro
+
+        // Testando pagar
+        System.out.println("\n--- Pagando viagem ---");
+        p1.pagar(30.0);
+        p1.pagar(0);       // valor invalido
+        p1.pagar(500.0);   // saldo insuficiente
+
+        System.out.println("\n--- Dados atualizados ---");
+        p1.exibirDados();
     }
 }
